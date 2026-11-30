@@ -63,7 +63,8 @@ class User extends Eloquent implements
      */
     public function setPasswordAttribute($value)
     {
-        $this->attributes['password'] = Hash::make($value);
+        // Laravel 11 rehashes on login and passes an already hashed value.
+        $this->attributes['password'] = password_get_info((string) $value)['algo'] ? $value : Hash::make($value);
     }
 
     /**
